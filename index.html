@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Studio Bilkis — cuidado pessoal elevado a outro nível. Conheça nossos serviços de beleza em Foz do Iguaçu e agende seu horário.">
+  <title>Studio Bilkis | Beleza, cuidado e exclusividade</title>
+
+  <!-- Fontes e ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --gold: #C5A059;
+      --gold-light: #D4AF37;
+      --ink: #1E1E1E;
+      --muted: #6F6A63;
+      --cream: #FAF7F2;
+      --white: #FFFFFF;
+      --line: rgba(30, 30, 30, .10);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 18px 55px rgba(35, 28, 18, .10);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--white); line-height: 1.65; }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .19em; font-size: .72rem; font-weight: 700; }
+    .section { padding: 100px 0; }
+    .section-heading { max-width: 660px; margin: 0 auto 42px; text-align: center; }
+    .section-heading h2 { font: 500 clamp(2.1rem, 4vw, 3.3rem)/1.15 var(--serif); margin: 12px 0 14px; }
+    .section-heading p { color: var(--muted); }
+    .gold-text { color: var(--gold); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 23px; border: 1px solid transparent; border-radius: 999px; font-size: .83rem; font-weight: 700; transition: transform .25s, background .25s, color .25s, box-shadow .25s; cursor: pointer; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--gold); color: var(--white); box-shadow: 0 9px 22px rgba(197,160,89,.23); }
+    .btn-primary:hover { background: #ad8744; box-shadow: 0 13px 28px rgba(197,160,89,.32); }
+    .btn-outline { border-color: rgba(197,160,89,.65); color: var(--ink); background: transparent; }
+    .btn-outline:hover { background: var(--gold); color: var(--white); }
+    .btn-small { min-height: 39px; padding: 0 15px; font-size: .73rem; }
+
+    /* Header */
+    .header { position: fixed; inset: 0 0 auto; z-index: 1000; background: rgba(250,247,242,.92); border-bottom: 1px solid transparent; backdrop-filter: blur(16px); transition: box-shadow .3s, border .3s; }
+    .header.scrolled { border-color: var(--line); box-shadow: 0 5px 25px rgba(0,0,0,.05); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold); font: 600 1rem var(--serif); letter-spacing: -.08em; }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-copy strong { font: 600 1.1rem var(--serif); letter-spacing: .02em; }
+    .brand-copy small { margin-top: 5px; color: var(--muted); font-size: .56rem; text-transform: uppercase; letter-spacing: .2em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(15px, 2.2vw, 30px); list-style: none; }
+    .nav-links a { font-size: .76rem; font-weight: 600; color: #514d47; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { min-height: 43px; padding-inline: 18px; font-size: .74rem; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+
+    /* Hero */
+    .hero { min-height: 730px; padding: 145px 0 80px; background: var(--cream); overflow: hidden; position: relative; }
+    .hero::before { content: ""; position: absolute; width: 520px; height: 520px; border: 1px solid rgba(197,160,89,.18); border-radius: 50%; right: -190px; top: 90px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 65px; position: relative; }
+    .hero-copy { max-width: 590px; }
+    .hero h1 { font: 500 clamp(3rem, 5.5vw, 5.2rem)/1.05 var(--serif); letter-spacing: -.035em; margin: 19px 0 22px; }
+    .hero h1 em { color: var(--gold); font-weight: 400; }
+    .hero-description { max-width: 490px; color: var(--muted); font-size: 1rem; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .social-proof { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; margin-top: 35px; }
+    .rating-stars { color: var(--gold-light); letter-spacing: 2px; font-size: .95rem; }
+    .proof-divider { height: 30px; width: 1px; background: #d9d0c3; }
+    .proof-item strong { display: block; font-size: .91rem; }
+    .proof-item small { color: var(--muted); font-size: .72rem; }
+    .hero-visual { position: relative; min-height: 510px; }
+    .hero-image { width: 100%; height: 510px; object-fit: cover; border-radius: 48% 48% 8px 8px; box-shadow: var(--shadow); }
+    .image-note { position: absolute; left: -35px; bottom: 30px; padding: 17px 22px; background: var(--white); box-shadow: var(--shadow); border-left: 3px solid var(--gold); }
+    .image-note strong { display: block; font: 500 1.12rem var(--serif); }
+    .image-note span { color: var(--muted); font-size: .68rem; }
+
+    /* Services */
+    .services { background: var(--white); }
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-bottom: 35px; }
+    .tab { padding: 11px 19px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--muted); font-size: .78rem; font-weight: 700; cursor: pointer; transition: .2s; }
+    .tab.active, .tab:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card { padding: 27px; border: 1px solid var(--line); border-radius: 17px; background: #fff; transition: transform .25s, box-shadow .25s, border .25s; }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(197,160,89,.55); box-shadow: var(--shadow); }
+    .service-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%; background: var(--cream); color: var(--gold); font-size: 1rem; margin-bottom: 17px; }
+    .service-card h3 { font: 500 1.35rem var(--serif); margin-bottom: 10px; }
+    .service-card p { color: var(--muted); font-size: .84rem; min-height: 55px; margin-bottom: 20px; }
+    .service-card .text-link { color: #9b773b; font-size: .76rem; font-weight: 700; }
+    .service-card .text-link i { margin-left: 5px; transition: transform .2s; }
+    .service-card .text-link:hover i { transform: translateX(4px); }
+
+    /* Diferenciais */
+    .features { background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
+    .features::after { content: "SB"; position: absolute; right: -15px; bottom: -115px; color: rgba(255,255,255,.035); font: 700 25rem var(--serif); pointer-events: none; }
+    .features .section-heading p { color: #c5c0b8; }
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; position: relative; z-index: 1; }
+    .feature-card { min-height: 310px; padding: 38px; border: 1px solid rgba(255,255,255,.15); border-radius: var(--radius); background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.015)); }
+    .feature-card .feature-icon { color: var(--gold-light); font-size: 1.5rem; margin-bottom: 28px; }
+    .feature-card h3 { font: 500 2rem var(--serif); margin-bottom: 13px; }
+    .feature-card p { max-width: 440px; color: #c5c0b8; font-size: .9rem; margin-bottom: 23px; }
+    .feature-card .feature-label { color: var(--gold-light); text-transform: uppercase; letter-spacing: .15em; font-size: .65rem; font-weight: 700; }
+
+    /* Social proof */
+    .reviews { background: var(--cream); }
+    .review-summary { display: flex; justify-content: center; align-items: center; gap: 17px; margin: -10px 0 35px; }
+    .review-number { font: 500 3.1rem var(--serif); }
+    .review-summary p { color: var(--muted); font-size: .78rem; }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .review-card { padding: 25px; background: var(--white); border: 1px solid rgba(30,30,30,.06); border-radius: 16px; }
+    .review-card .stars { color: var(--gold); letter-spacing: 2px; font-size: .82rem; margin-bottom: 13px; }
+    .review-card blockquote { color: #514d47; font: italic 1rem/1.6 var(--serif); margin-bottom: 18px; }
+    .review-card strong { font-size: .78rem; }
+    .review-card small { display: block; color: var(--muted); font-size: .68rem; }
+    .review-disclaimer { text-align: center; color: var(--muted); font-size: .69rem; margin-top: 17px; }
+
+    .instagram-banner { padding: 66px 0; background: var(--white); }
+    .insta-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 37px 42px; border: 1px solid rgba(197,160,89,.35); border-radius: var(--radius); background: var(--cream); }
+    .insta-inner h2 { font: 500 clamp(1.7rem, 3vw, 2.5rem) var(--serif); margin: 7px 0; }
+    .insta-inner p { color: var(--muted); font-size: .85rem; }
+
+    /* Location and footer */
+    .location-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: stretch; }
+    .location-info h2 { font: 500 2.5rem var(--serif); margin: 12px 0 22px; }
+    .info-row { display: flex; gap: 14px; margin: 22px 0; }
+    .info-row > i { color: var(--gold); margin-top: 4px; width: 18px; }
+    .info-row strong { display: block; font-size: .84rem; }
+    .info-row span { display: block; color: var(--muted); font-size: .8rem; }
+    .map-frame { width: 100%; min-height: 390px; border: 0; border-radius: var(--radius); filter: saturate(.82); }
+    .footer { padding: 55px 0 25px; background: var(--ink); color: var(--white); }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 45px; padding-bottom: 38px; }
+    .footer .brand-copy small { color: #aaa39a; }
+    .footer-about p { max-width: 330px; color: #bcb6ae; font-size: .8rem; margin-top: 18px; }
+    .footer h4 { font: 500 1.2rem var(--serif); margin-bottom: 16px; }
+    .footer-links { display: grid; gap: 10px; color: #c5c0b8; font-size: .78rem; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.13); color: #a7a199; font-size: .68rem; }
+    .footer-social { display: flex; gap: 15px; font-size: 1rem; }
+
+    /* Floating WhatsApp and reveal */
+    .whatsapp-float { position: fixed; right: 23px; bottom: 23px; z-index: 900; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; color: white; background: #25D366; font-size: 1.65rem; box-shadow: 0 8px 25px rgba(37,211,102,.35); animation: pulse 2.8s infinite; transition: transform .2s; }
+    .whatsapp-float:hover { transform: scale(1.08); }
+    @keyframes pulse { 0%,100% { box-shadow: 0 8px 25px rgba(37,211,102,.32), 0 0 0 0 rgba(37,211,102,.2); } 50% { box-shadow: 0 8px 25px rgba(37,211,102,.32), 0 0 0 11px rgba(37,211,102,0); } }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: .7rem; }
+      .hero-grid { gap: 35px; }
+      .hero-visual, .hero-image { min-height: 430px; height: 430px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 76px; }
+      .container { width: min(100% - 32px, 560px); }
+      .section { padding: 75px 0; }
+      .nav { min-height: 72px; }
+      .menu-toggle { display: grid; place-items: center; margin-left: auto; }
+      .nav-cta { display: none; }
+      .nav-links { position: fixed; inset: 72px 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 25px 24px; background: var(--cream); border-bottom: 1px solid var(--line); box-shadow: 0 18px 25px rgba(0,0,0,.07); transform: translateY(-140%); opacity: 0; visibility: hidden; transition: .3s ease; }
+      .nav-links.open { transform: translateY(0); opacity: 1; visibility: visible; }
+      .nav-links li { border-bottom: 1px solid var(--line); }
+      .nav-links a { display: block; padding: 13px 2px; font-size: .88rem; }
+      .hero { min-height: auto; padding: 122px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero h1 { font-size: clamp(2.8rem, 12vw, 4.4rem); }
+      .hero-description { font-size: .92rem; }
+      .hero-visual { min-height: 390px; height: 390px; margin: 0 12px; }
+      .hero-image { height: 390px; min-height: 390px; }
+      .image-note { left: -12px; bottom: 20px; }
+      .feature-grid, .location-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; padding: 29px; }
+      .review-grid { grid-template-columns: 1fr; }
+      .insta-inner { align-items: flex-start; flex-direction: column; padding: 29px 25px; }
+      .map-frame { min-height: 320px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .footer-about { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .social-proof { gap: 10px; }
+      .proof-divider { display: none; }
+      .proof-item { min-width: 42%; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card p { min-height: 0; }
+      .tabs { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 7px; }
+      .tab { flex-shrink: 0; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-about { grid-column: auto; }
+      .footer-bottom { flex-direction: column; }
+      .whatsapp-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- WhatsApp: link centralizado para facilitar futuras alterações -->
+  <script>
+    const WHATSAPP_BASE = "https://wa.me/5545998549159";
+    const DEFAULT_MESSAGE = "Olá! Vim pelo site e gostaria de agendar um horário no Studio Bilkis.";
+    const whatsappLink = (message = DEFAULT_MESSAGE) =>
+      `${WHATSAPP_BASE}?text=${encodeURIComponent(message)}`;
+  </script>
+
+  <header class="header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Studio Bilkis - início">
+        <span class="brand-mark">SB</span>
+        <span class="brand-copy"><strong>Studio Bilkis</strong><small>Beauty & Care</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+      </ul>
+      <a class="btn btn-primary nav-cta" href="#" data-whatsapp>Agendar agora <i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Studio Bilkis · Foz do Iguaçu</span>
+          <h1>Cuidado pessoal elevado a <em>outro nível.</em></h1>
+          <p class="hero-description">Uma experiência de beleza pensada para você. Descubra um espaço onde cuidado, técnica e acolhimento se encontram em cada detalhe.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#" data-whatsapp>Agendar meu horário <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-outline" href="https://www.instagram.com/studiobilkis/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Conhecer o Instagram</a>
+          </div>
+          <div class="social-proof">
+            <div class="proof-item"><span class="rating-stars">★★★★★</span><strong>4,8 no Google</strong><small>47 avaliações informadas</small></div>
+            <span class="proof-divider"></span>
+            <div class="proof-item"><strong>+13,4 mil</strong><small>seguidores no Instagram</small></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1100&q=85" alt="Ambiente elegante de salão de beleza">
+          <div class="image-note"><strong>Sua beleza, com intenção.</strong><span>Um momento dedicado a você</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Nossos cuidados</span>
+          <h2>Beleza em cada <span class="gold-text">detalhe</span></h2>
+          <p>Escolha seu momento de autocuidado. Nossa equipe está pronta para ajudar você a encontrar o serviço ideal.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Categorias de serviços">
+          <button class="tab active" role="tab" aria-selected="true" data-category="cabelos">Cabelos</button>
+          <button class="tab" role="tab" aria-selected="false" data-category="make">Maquiagem & Noivas</button>
+          <button class="tab" role="tab" aria-selected="false" data-category="unhas">Unhas & Facial</button>
+          <button class="tab" role="tab" aria-selected="false" data-category="bemestar">Bem-estar</button>
+        </div>
+        <div class="service-grid" id="serviceGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section features" id="diferenciais">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Mais do que beleza</span>
+          <h2>Um espaço que respeita <span class="gold-text">você</span></h2>
+          <p>Experiências pensadas para diferentes necessidades, estilos e formas de se sentir bem.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-shield-heart"></i></div>
+            <span class="feature-label">Privacidade e acolhimento</span>
+            <h3>Espaço Privativo Hijab</h3>
+            <p>Um ambiente reservado, discreto e exclusivo, pensado para atender mulheres que usam hijab com conforto, tranquilidade e total privacidade.</p>
+            <a class="btn btn-outline btn-small" href="#" data-whatsapp data-message="Olá! Gostaria de saber mais sobre o Espaço Privativo Hijab do Studio Bilkis.">Saiba mais <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><i class="fa-solid fa-scissors"></i></div>
+            <span class="feature-label">Cuidado masculino</span>
+            <h3>Bilkis For Men's</h3>
+            <p>Uma linha de barbearia e cuidados estéticos voltada ao público masculino, com atenção aos detalhes e uma experiência de cuidado completa.</p>
+            <a class="btn btn-outline btn-small" href="#" data-whatsapp data-message="Olá! Gostaria de conhecer os serviços Bilkis For Men's.">Conhecer serviços <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="avaliacoes">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">A confiança de quem conhece</span>
+          <h2>Uma experiência que <span class="gold-text">faz diferença</span></h2>
+          <p>O carinho de cada atendimento também aparece na confiança construída com nossas clientes.</p>
+        </div>
+        <div class="review-summary reveal">
+          <div class="review-number">4,8</div>
+          <div><div class="rating-stars">★★★★★</div><p>Nota informada no Google · 47 avaliações</p></div>
+        </div>
+        <!-- IMPORTANTE: substitua os exemplos abaixo por avaliações reais autorizadas antes de publicar. -->
+        <div class="review-grid">
+          <article class="review-card reveal"><div class="stars">★★★★★</div><blockquote>“Espaço de exemplo para inserir uma avaliação real de cliente sobre o atendimento e a experiência no studio.”</blockquote><strong>Depoimento de cliente</strong><small>Substituir por avaliação real</small></article>
+          <article class="review-card reveal"><div class="stars">★★★★★</div><blockquote>“Adicione aqui um comentário verdadeiro, mantendo o texto fiel ao que a cliente publicou e autorizou compartilhar.”</blockquote><strong>Depoimento de cliente</strong><small>Substituir por avaliação real</small></article>
+          <article class="review-card reveal"><div class="stars">★★★★★</div><blockquote>“Use este espaço para destacar uma experiência real que represente o cuidado e a qualidade do Studio Bilkis.”</blockquote><strong>Depoimento de cliente</strong><small>Substituir por avaliação real</small></article>
+        </div>
+        <p class="review-disclaimer">Os textos acima são espaços demonstrativos, não avaliações reais.</p>
+      </div>
+    </section>
+
+    <section class="instagram-banner">
+      <div class="container insta-inner reveal">
+        <div>
+          <span class="eyebrow">Inspiração todos os dias</span>
+          <h2>Veja a beleza acontecer.</h2>
+          <p>Acompanhe resultados, novidades e bastidores no Instagram.</p>
+        </div>
+        <a class="btn btn-primary" href="https://www.instagram.com/studiobilkis/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> @studiobilkis</a>
+      </div>
+    </section>
+
+    <section class="section" id="localizacao">
+      <div class="container location-grid">
+        <div class="location-info reveal">
+          <span class="eyebrow">Estamos esperando por você</span>
+          <h2>Encontre seu momento de cuidado.</h2>
+          <div class="info-row"><i class="fa-solid fa-location-dot"></i><div><strong>Endereço</strong><span>Av. José Maria de Brito, 2108 – Polo Centro<br>Foz do Iguaçu - PR, CEP 85864-320</span></div></div>
+          <div class="info-row"><i class="fa-brands fa-whatsapp"></i><div><strong>Agendamentos</strong><span>(45) 99854-9159</span></div></div>
+          <div class="info-row"><i class="fa-regular fa-clock"></i><div><strong>Horários de funcionamento</strong><span>Segunda a sábado: consultar disponibilidade</span><span><small>Edite este horário conforme o funcionamento confirmado do salão.</small></span></div></div>
+          <a class="btn btn-primary" href="#" data-whatsapp>Falar com o Studio <i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <div class="reveal">
+          <iframe class="map-frame" title="Mapa da localização do Studio Bilkis" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.%20Jos%C3%A9%20Maria%20de%20Brito%2C%202108%20-%20Polo%20Centro%2C%20Foz%20do%20Igua%C3%A7u%20-%20PR&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#inicio"><span class="brand-mark">SB</span><span class="brand-copy"><strong>Studio Bilkis</strong><small>Beauty & Care</small></span></a>
+          <p>Cuidado pessoal elevado a outro nível. Uma experiência de beleza pensada para você, em Foz do Iguaçu.</p>
+        </div>
+        <div><h4>Navegação</h4><div class="footer-links"><a href="#servicos">Serviços</a><a href="#diferenciais">Diferenciais</a><a href="#avaliacoes">Avaliações</a><a href="#localizacao">Localização</a></div></div>
+        <div><h4>Fale com a gente</h4><div class="footer-links"><a href="#" data-whatsapp>WhatsApp · (45) 99854-9159</a><a href="https://www.instagram.com/studiobilkis/" target="_blank" rel="noopener noreferrer">Instagram · @studiobilkis</a><span>Foz do Iguaçu · Paraná</span></div></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Studio Bilkis. Todos os direitos reservados.</span><div class="footer-social"><a href="https://www.instagram.com/studiobilkis/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a><a href="#" data-whatsapp aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="#" data-whatsapp aria-label="Agendar pelo WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+  <script>
+    // Catálogo de serviços: altere nomes e descrições neste objeto.
+    const services = {
+      cabelos: [
+        ["Coloração personalizada", "Loiro, moreno iluminado, ruivo e transformações de cor.", "fa-palette"],
+        ["Mechas", "Técnicas de iluminação para valorizar seu estilo.", "fa-wand-magic-sparkles"],
+        ["Alisamento", "Opções de alinhamento e redução de volume.", "fa-wind"],
+        ["Mega hair", "Alongamento e volume para renovar o visual.", "fa-ribbon"],
+        ["Cachos e finalização", "Cuidado e definição para cabelos cacheados.", "fa-water"],
+        ["Tratamentos capilares", "Acidificação, hidratação e terapia capilar.", "fa-leaf"],
+        ["Penteados e produção", "Penteados para ocasiões especiais e eventos.", "fa-gem"],
+        ["Cortes e escova", "Cortes, escova e babyliss para seu dia a dia.", "fa-scissors"],
+        ["Botox orgânico", "Tratamento cosmético para alinhamento dos fios.", "fa-sparkles"]
+      ],
+      make: [
+        ["Maquiagem para noivas", "Produção especial para celebrar um dia inesquecível.", "fa-ring"],
+        ["Madrinhas", "Beleza elegante para acompanhar momentos especiais.", "fa-heart"],
+        ["Formaturas", "Produção completa para comemorar suas conquistas.", "fa-graduation-cap"],
+        ["Eventos sociais", "Maquiagem profissional para ocasiões especiais.", "fa-star"]
+      ],
+      unhas: [
+        ["Manicure e pedicure", "Cuidado e acabamento para mãos e pés.", "fa-hand-sparkles"],
+        ["Esmaltação em gel", "Cor e acabamento com técnica em gel.", "fa-droplet"],
+        ["Banho de gel", "Mais estrutura e acabamento para as unhas.", "fa-gem"],
+        ["Molde F1 e nail art", "Alongamento e detalhes personalizados.", "fa-paintbrush"],
+        ["Design de sobrancelhas", "Design para valorizar a expressão.", "fa-eye"],
+        ["Extensão de cílios", "Realce do olhar com aplicação personalizada.", "fa-feather"],
+        ["Estética labial", "Cuidados estéticos para a região dos lábios.", "fa-face-smile"]
+      ],
+      bemestar: [
+        ["Massagem relaxante", "Um momento de pausa para aliviar tensões e desacelerar.", "fa-spa"],
+        ["Pedras quentes vulcânicas", "Experiência de relaxamento com pedras aquecidas.", "fa-fire"]
+      ]
+    };
+
+    const serviceGrid = document.getElementById("serviceGrid");
+    const tabs = document.querySelectorAll(".tab");
+
+    function renderServices(category) {
+      serviceGrid.innerHTML = services[category].map(([name, description, icon]) => `
+        <article class="service-card reveal visible">
+          <div class="service-icon"><i class="fa-solid ${icon}"></i></div>
+          <h3>${name}</h3>
+          <p>${description}</p>
+          <a class="text-link" href="${whatsappLink(`Olá! Vim pelo site e gostaria de agendar: ${name} no Studio Bilkis.`)}" target="_blank" rel="noopener noreferrer">
+            Agendar este serviço <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </article>
+      `).join("");
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(item => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        renderServices(tab.dataset.category);
+      });
+    });
+    renderServices("cabelos");
+
+    // Links WhatsApp: permite usar mensagens padrão ou específicas.
+    document.querySelectorAll("[data-whatsapp]").forEach(link => {
+      const message = link.dataset.message || DEFAULT_MESSAGE;
+      link.href = whatsappLink(message);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+
+    // Menu mobile acessível.
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menu");
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+      menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu(); });
+
+    // Sombra no cabeçalho após rolagem.
+    const header = document.querySelector(".header");
+    window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 20), { passive: true });
+
+    // Animação de entrada ao rolar a página.
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
